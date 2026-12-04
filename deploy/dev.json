@@ -15,5 +15,8 @@
   "branch": "develop",
   "images": {
     "resources-api-v6": "resources-api-v6"
+  },
+  "imageUsers": {
+    "resources-api-v6": "app"
   }
 }
