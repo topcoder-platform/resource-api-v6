@@ -15,9 +15,10 @@ const cors = require('cors')
 const HttpStatus = require('http-status-codes')
 const logger = require('./src/common/logger')
 const interceptor = require('express-interceptor')
-const YAML = require('yamljs')
+const { readFileSync } = require('node:fs')
+const YAML = require('js-yaml')
 const swaggerUi = require('swagger-ui-express')
-const resourcesAPISwaggerDoc = YAML.load('./docs/swagger.yaml')
+const resourcesAPISwaggerDoc = YAML.load(readFileSync('./docs/swagger.yaml', 'utf8'))
 
 interface ErrorResponse {
   message?: any

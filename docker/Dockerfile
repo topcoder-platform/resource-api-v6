@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG NODE_VERSION=26.12.1
+ARG NODE_VERSION=26.13.1
 
 FROM node:${NODE_VERSION}-alpine AS build
 
@@ -10,7 +10,7 @@ ENV CI=true
 WORKDIR /resources-api
 
 RUN apk upgrade --no-cache \
-  && apk add --no-cache bash git openssh-client openssl \
+  && apk add --no-cache 'zlib>=1.4-r0' bash git openssh-client openssl \
   && npm install --global "pnpm@${PNPM_VERSION}" \
   && npm cache clean --force
 
@@ -39,11 +39,9 @@ ARG NODE_VERSION
 ENV NODE_ENV=production
 WORKDIR /resources-api
 
-# Alpine replaces old APK patch versions. Keep the configured Node major while
-# accepting maintained patch releases and verify the selected runtime below.
 RUN apk upgrade --no-cache \
-  && apk add --no-cache bash "nodejs-current~${NODE_VERSION%%.*}" \
-  && test "$(node -p 'process.versions.node.split(".")[0]')" = "${NODE_VERSION%%.*}" \
+  && apk add --no-cache 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' 'zlib>=1.4-r0' bash 'nodejs-current~26.13.1' \
+  && test "$(node -p 'process.versions.node')" = "${NODE_VERSION}" \
   && addgroup -S -g 10001 app \
   && adduser -S -D -H -u 10001 -G app app
 
@@ -58,6 +56,10 @@ COPY --from=build --chown=app:app /resources-api/packages/resources-prisma-clien
 COPY --from=build --chown=app:app /resources-api/src/generated ./src/generated
 COPY --from=build --chown=app:app /resources-api/src/scripts/seed ./src/scripts/seed
 COPY --from=build --chown=app:app --chmod=755 /resources-api/appStartUp.sh ./appStartUp.sh
+
+# Public RDS roots for verified PostgreSQL connections.
+ADD --checksum=sha256:b1711d12bae51838581281e23b6cb97b1074016873b4dafc80ed14002462dd77 --chmod=0444 \
+    https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem /etc/ssl/certs/rds-us-east-1.pem
 
 USER app
 EXPOSE 3000
