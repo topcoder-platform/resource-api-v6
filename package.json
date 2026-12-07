@@ -45,7 +45,7 @@
     "nock": "^14.0.16",
     "nodemon": "^3.1.9",
     "newman": "6.2.2",
-    "nyc": "^17.1.0",
+    "nyc": "^18.0.0",
     "prettier": "^3.6.2",
     "should": "^13.2.3",
     "ts-loader": "^9.5.2",
@@ -82,7 +82,7 @@
     "uuid": "^14.0.1",
     "winston": "^3.2.1",
     "xss": "^1.0.7",
-    "yamljs": "^0.3.0"
+    "js-yaml": "4.3.2"
   },
   "prisma": {
     "schema": "./prisma/schema.prisma"
