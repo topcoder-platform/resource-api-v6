@@ -12,7 +12,7 @@
   - **PostgreSQL 16.3** (Dockerized database)
   - **Docker & Docker Compose** (for DB setup)
   - **stream-json / readline** (for streaming JSON migration)
-  - **Jest** (unit testing framework)
+  - **Node.js test runner** (migration and streaming tests)
 
   ## ⚙️ Environment Configuration
   Create a `.env` file in the root directory:
@@ -182,13 +182,15 @@ This script will automatically execute each step in order (`resource-roles`, `re
 
   ## 🧪 Testing
 
-  Run all test suites with:
+  After installing the root service dependencies, point `DATABASE_URL` at a disposable PostgreSQL database. Set `CREATED_BY` for fixture records and run the tests from the migrator directory:
 
   ```bash
+  npx prisma generate
+  npx prisma db push
   npm test
   ```
 
-  Each migrator has a corresponding unit test with mock input files under `src/test/mocks/`. Jest is used as the testing framework.
+  Each migrator has a corresponding unit test with mock input files under `src/test/mocks/`. The migration and streaming tests run with the built-in Node.js test runner.
 
   ---
 
