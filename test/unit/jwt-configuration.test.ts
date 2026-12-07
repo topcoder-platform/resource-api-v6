@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const Module = require('node:module');
 const { generateKeyPairSync } = require('node:crypto');
 const { createRequire } = require('node:module');
-const jwt = require('jsonwebtoken');
+const jwt = createRequire(require.resolve('tc-core-library-js'))('jsonwebtoken');
 
 const secret = 'routes-test-signing-secret-at-least-32-bytes';
 const issuer = 'https://auth.topcoder-dev.com/';
@@ -79,9 +79,9 @@ describe('route JWT configuration', () => {
     assert.equal(result.user.isMachine, true);
   });
 
-  it('retains legacy HS256 human tokens without an audience', async () => {
+  it('rejects implicit HS256 human tokens without an audience', async () => {
     const token = jwt.sign({ emailVerified: true, userId: '42', roles: ['User'] }, secret, { issuer, expiresIn: 300 });
-    assert.equal((await verify(token)).status, 200);
+    assert.equal((await verify(token)).status, 401);
   });
 
   it('rejects an untrusted audience', async () => {
