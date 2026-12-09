@@ -15,5 +15,13 @@
   "branch": "develop",
   "images": {
     "resources-api-v6": "resources-api-v6"
+  },
+  "imageUsers": {
+    "resources-api-v6": "app"
+  },
+  "devJwtParameters": {
+    "resources-api-v6": [
+      "/config/common/global-appvar/JWT_ISSUER_POLICIES"
+    ]
   }
 }

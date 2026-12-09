@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "jest",
+    "test": "node --test src/test/*.test.js test/*.test.cjs",
     "test:streaming": "node --test test/streaming.test.cjs"
   },
   "keywords": [],
@@ -19,17 +19,15 @@
     "stream-chain": "^4.4.1",
     "@prisma/adapter-pg": "7.10.1"
   },
-  "devDependencies": {
-    "jest": "^29.7.0"
-  },
   "overrides": {
     "brace-expansion": "5.0.12",
     "js-yaml@^3": "3.15.2",
     "js-yaml@^4": "4.3.2",
     "minimatch@<9": "file:../tools/minimatch-compat",
-    "minimatch@>=9": "11.0.1",
-    "glob@>=9": "14.0.2",
+    "minimatch@>=9": "11.0.10",
+    "glob@>=9": "14.0.7",
     "deepmerge-ts": "8.0.0",
-    "effect@^3": "3.22.1"
+    "effect@^3": "3.22.1",
+    "cross-spawn@^7": "7.1.2"
   }
 }
