@@ -1,5 +1,11 @@
 # resource-api-v6 — Data flow and classification
 
+## Personally identifiable information (PII)
+
+**Assignments.** A resource row links a member ID or handle to a challenge, resource role and notification preference. An assignment can disclose private participation or reviewer identity before any result is published. [schema.prisma](../prisma/schema.prisma) · [ResourceService.ts](../src/services/ResourceService.ts)
+
+**Email enrichment.** The service looks up member email for registration notifications. A challenge-scoped resource response can also include `memberEmail` for eligible callers. Apply the same field restriction to exports, event samples and diagnostic responses. [ResourceService.ts](../src/services/ResourceService.ts)
+
 ## Data in motion
 
 Resolve the challenge, member and requested resource role. Apply the route's access rules before creating or deleting an assignment. Publish the resource change to downstream consumers. For a visibility incident, compare the stored assignment and effective role with the consumer's view.
