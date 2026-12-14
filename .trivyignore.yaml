@@ -1,0 +1,53 @@
+# Trivy reports every third-party license found in the standalone data
+# migration tool's npm lockfile (migrator/) as a code-scanning finding. The
+# licenses below were reviewed and are accepted; each exception is limited to
+# migrator/package-lock.json so a license introduced in any other manifest
+# (including the service's pnpm-lock.yaml) is still reported. The migrator is
+# excluded from the service image by .dockerignore.
+licenses:
+  - id: MIT
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Permissive license approved for runtime and development dependencies."
+  - id: ISC
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Permissive license approved for runtime and development dependencies."
+  - id: Apache-2.0
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Permissive license approved for runtime and development dependencies."
+  - id: BSD-3-Clause
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Permissive license approved for runtime and development dependencies."
+  - id: BSD-2-Clause
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Permissive license approved for runtime and development dependencies."
+  # postgres and robust-predicates are public-domain dedications pulled in by the
+  # Prisma CLI used by the migrator.
+  - id: Unlicense
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Public-domain dedication; Prisma CLI dependencies of the standalone migrator."
+  - id: "MIT and ISC"
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Both component licenses are permissive; @visx/vendor is a Prisma Studio dependency of the migrator's Prisma CLI."
+  # elkjs (EPL-2.0, weak copyleft) is used only by Prisma Studio's schema graph
+  # view: prisma -> @prisma/studio-core -> elkjs. The migrator lists the Prisma
+  # CLI as a dependency (so the lockfile does not mark it dev-only), but elkjs
+  # is never imported by migrator code, is not modified, and the migrator is
+  # not part of the service image (.dockerignore excludes migrator/).
+  - id: EPL-2.0
+    paths:
+      - "migrator/package-lock.json"
+    statement: "elkjs is an unmodified Prisma Studio dependency of the standalone migrator; not imported and not shipped in the service image."
+  # BlueOak-1.0.0 is a permissive license (no copyleft obligations) that Trivy
+  # cannot classify. It covers graceful-fs 4.2.12 (via proper-lockfile in the
+  # Prisma CLI).
+  - id: BlueOak-1.0.0
+    paths:
+      - "migrator/package-lock.json"
+    statement: "Permissive license; graceful-fs is a Prisma CLI dependency of the standalone migrator."
